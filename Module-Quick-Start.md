@@ -40,6 +40,20 @@ return function (api)
 end
 ```
 
+Modules are loaded automatically from `.telem/modules`, or from a custom location like this:
+
+```lua
+local telem = require 'telem'
+
+-- load module as a local variable
+local staticExample = telem.module.load('lib.my-modules.staticExample')
+-- local adapter = staticExample.input.static
+
+-- autoload directory of custom modules
+telem.module.autoload('lib/my-modules')
+-- local adapter = telem.input.staticExample.static
+```
+
 The single-file equivalent can be trivially created by replacing `api.require` with the function from the required file. Luz modules are built from single-file modules using `lua bin/luzc.lua module.lua module.luz`.
 
 For more complicated base adapter setups, see the [Advanced Peripherals](https://github.com/cyberbit/telem-modules/blob/main/src/telem/modules/advancedPeripherals/BaseAdvancedPeripheralsInputAdapter.lua) module source.
